@@ -1,75 +1,107 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZÜMBƏR.AZ</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f4f6; margin: 0; padding: 20px; color: #222; }
-        .wrap { max-width: 1000px; margin: 0 auto; }
-        header { display: flex; justify-content: space-between; align-items: center; background: #18181b; color: #fff; padding: 14px 20px; border-radius: 8px; margin-bottom: 20px; }
-        .brand-title { font-size: 22px; font-weight: bold; letter-spacing: 0.5px; }
-        .brand-slogan { font-size: 13px; color: #d4d4d8; margin-top: 4px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
-        .box { background: #fff; padding: 16px; border-radius: 8px; border: 1px solid #ddd; }
-        input { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }
-        .qty-input { width: 70px; margin-bottom: 0; display: inline-block; }
-        button { padding: 8px 12px; cursor: pointer; background: #ff5500; color: #fff; border: none; border-radius: 5px; }
-        button:disabled { background: #a1a1aa; cursor: not-allowed; }
-        button.sec { background: #333; }
-        .msg { padding: 10px; margin-bottom: 16px; border-radius: 6px; display: none; }
-        .msg.ok { display: block; background: #dcfce7; color: #166534; }
-        .msg.err { display: block; background: #fee2e2; color: #991b1b; }
-        .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-        .card { background: #fff; padding: 14px; border-radius: 8px; border: 1px solid #ddd; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZÜMBƏR.AZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ee;--surface:#fff;--ink:#10261f;--muted:#5d6f68;--line:#d5ddd8;--brand:#ff5a1f;--sun:#ffc83d;--deep:#0f3d30}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff;padding:28px 0 36px;border-bottom:8px solid var(--brand)}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1,h2,.price{font-family:Unbounded,Onest,sans-serif}
+h1{margin:0;font-size:clamp(30px,6vw,58px);line-height:1.1;font-weight:800}
+header p{margin:8px 0 0;color:#cfe0d8;font-size:17px}
+#userInfo{background:var(--sun);color:var(--ink);padding:8px 16px;border-radius:99px;font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding-top:28px;padding-bottom:48px;align-items:start}
+h2{font-size:19px;margin:0 0 14px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card{display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+.name{font-size:18px;font-weight:700}
+.price{font-size:26px;color:#c23d0a}
+.meta{color:var(--muted);font-size:14px}
+.buy{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+aside{display:grid;gap:16px}
+input{width:100%;padding:11px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:9px;font:inherit;color:inherit;background:#fbfcfb}
+.buy input{width:72px;margin:0}
+button{padding:11px 16px;border:0;border-radius:9px;background:var(--brand);color:var(--ink);font:700 15px Onest,system-ui,sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:disabled{background:var(--line);color:var(--muted);cursor:not-allowed;filter:none}
+button.sec{background:var(--deep);color:#fff}
+.buy button,.wide{flex:1;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#cartList{list-style:none;margin:0 0 14px;padding:0}
+#cartList li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+.empty{color:var(--muted)}
+.msg{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));padding:14px 18px;border-radius:10px;font-weight:500;box-shadow:0 10px 30px #0003;z-index:5}
+.msg.ok{display:block;background:#d8f5e3;color:#0d5c31}
+.msg.err{display:block;background:#ffe1dc;color:#93200f}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<div class="wrap">
-    <header>
+<header>
+    <div class="wrap">
         <div>
-            <div class="brand-title">ZÜMBƏR.AZ</div>
-            <div class="brand-slogan">Zümbər satanların və alanların yeri</div>
+            <h1>ZÜMBƏR.AZ</h1>
+            <p>Zümbər satanların və alanların yeri</p>
         </div>
         <span id="userInfo">Hesab: Qonaq</span>
-    </header>
-
-    <div id="msg" class="msg"></div>
-
-    <div class="grid">
-        <div class="box">
-            <h3>Giriş / Qeydiyyat</h3>
-            <input id="u" type="text" placeholder="İstifadəçi adı">
-            <input id="p" type="password" placeholder="Şifrə">
-            <button onclick="authReq('/api/login')">Daxil ol</button>
-            <button class="sec" onclick="authReq('/api/register')">Qeydiyyat</button>
-        </div>
-
-        <div class="box">
-            <h3>Məhsul əlavə et</h3>
-            <input id="pn" type="text" placeholder="Ad">
-            <input id="pp" type="number" step="0.01" placeholder="Qiymət">
-            <input id="pq" type="number" min="1" value="1" placeholder="Say">
-            <input id="pt" type="text" placeholder="Telefon">
-            <button onclick="addProd()">Əlavə et</button>
-        </div>
-
-        <div class="box">
-            <h3>Səbət</h3>
-            <ul id="cartList"></ul>
-            <button onclick="checkout()">Sifariş et</button>
-        </div>
     </div>
+</header>
 
-    <h3>Məhsullar</h3>
-    <div id="prods" class="products"></div>
-</div>
+<div id="msg" class="msg" role="status"></div>
+
+<main class="wrap">
+    <section>
+        <h2>Məhsullar</h2>
+        <div id="prods" class="products"></div>
+    </section>
+    <aside>
+        <div class="panel">
+            <h2>Səbət</h2>
+            <ul id="cartList"></ul>
+            <button class="wide" onclick="checkout()">Sifariş et</button>
+        </div>
+        <div class="panel">
+            <h2>Giriş / Qeydiyyat</h2>
+            <input id="u" type="text" placeholder="İstifadəçi adı" aria-label="İstifadəçi adı">
+            <input id="p" type="password" placeholder="Şifrə" aria-label="Şifrə">
+            <div class="row">
+                <button onclick="authReq('/api/login')">Daxil ol</button>
+                <button class="sec" onclick="authReq('/api/register')">Qeydiyyat</button>
+            </div>
+        </div>
+        <div class="panel">
+            <h2>Məhsul əlavə et</h2>
+            <input id="pn" type="text" placeholder="Ad" aria-label="Ad">
+            <div class="row">
+                <input id="pp" type="number" step="0.01" placeholder="Qiymət" aria-label="Qiymət">
+                <input id="pq" type="number" min="1" value="1" placeholder="Say" aria-label="Say">
+            </div>
+            <input id="pt" type="tel" placeholder="Telefon" aria-label="Telefon">
+            <button class="sec wide" onclick="addProd()">Əlavə et</button>
+        </div>
+    </aside>
+</main>
 
 <script>
+let msgTimer;
 function showMsg(text, ok) {
     const el = document.getElementById("msg");
     el.textContent = text;
     el.className = "msg " + (ok ? "ok" : "err");
+    clearTimeout(msgTimer);
+    msgTimer = setTimeout(() => el.className = "msg", 4500);
+}
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
 async function loadStatus() {
@@ -82,24 +114,30 @@ async function loadStatus() {
     pBox.innerHTML = "";
 
     const availableProducts = (data.products || []).filter(item => Number(item.quantity) > 0);
+    if (!availableProducts.length) {
+        pBox.innerHTML = '<p class="empty">Hələ məhsul yoxdur. Daxil olub ilk məhsulu əlavə edin.</p>';
+    }
 
     availableProducts.forEach((item, idx) => {
         const stock = Number(item.quantity);
         const inCart = Number(cartMap[item.name] || 0);
         const canAdd = Math.max(0, stock - inCart);
+        const off = canAdd <= 0 ? "disabled" : "";
 
         const div = document.createElement("div");
         div.className = "card";
         div.innerHTML = `
-            <div><strong>${item.name}</strong></div>
-            <div>Qiymət: ${item.price}</div>
+            <div class="name">${esc(item.name)}</div>
+            <div class="price">${esc(item.price)} ₼</div>
             <div>Stok: ${stock} (Səbətdə: ${inCart})</div>
-            <div>Tel: ${item.phone}</div>
-            <div>Satıcı: ${item.owner || item.seller || ""}</div>
-            <br>
-            <input id="qty_${idx}" class="qty-input" type="number" min="1" max="${canAdd}" value="${canAdd > 0 ? 1 : 0}" ${canAdd <= 0 ? "disabled" : ""}>
-            <button onclick="addCart('${item.name.replace(/'/g, "\\'")}', 'qty_${idx}', ${canAdd})" ${canAdd <= 0 ? "disabled" : ""}>${canAdd > 0 ? "Səbətə at" : "Limit dolub"}</button>
+            <div class="meta">Satıcı: ${esc(item.owner || item.seller || "")}</div>
+            <div class="meta">Tel: ${esc(item.phone)}</div>
+            <div class="buy">
+                <input id="qty_${idx}" type="number" aria-label="Say" min="1" max="${canAdd}" value="${canAdd > 0 ? 1 : 0}" ${off}>
+                <button ${off}>${canAdd > 0 ? "Səbətə at" : "Limit dolub"}</button>
+            </div>
         `;
+        div.querySelector("button").onclick = () => addCart(item.name, "qty_" + idx, canAdd);
         pBox.appendChild(div);
     });
 
@@ -107,9 +145,16 @@ async function loadStatus() {
     cList.innerHTML = "";
     Object.entries(cartMap).forEach(([k, v]) => {
         const li = document.createElement("li");
-        li.textContent = `${k} x${v}`;
+        const name = document.createElement("span");
+        const qty = document.createElement("strong");
+        name.textContent = k;
+        qty.textContent = "x" + v;
+        li.append(name, qty);
         cList.appendChild(li);
     });
+    if (!cList.children.length) {
+        cList.innerHTML = '<li class="empty">Səbət boşdur</li>';
+    }
 }
 
 async function authReq(url) {
